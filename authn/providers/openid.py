@@ -90,6 +90,8 @@ class OpenIDCode(oidc_grants.OpenIDCode):
             sub=user.slug,
             name=user.full_name,
             email=user.email,
+            roles=user.roles or [],
+            moderation_status=user.moderation_status,
         )
 
 

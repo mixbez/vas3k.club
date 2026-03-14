@@ -78,7 +78,7 @@ def openid_well_known_configuration(request):
         "token_endpoint": f"{settings.APP_HOST}{reverse('openid_issue_token')}",
         "token_endpoint_auth_methods_supported": ["client_secret_basic"],
         "token_endpoint_auth_signing_alg_values_supported": ["RS512", "RS256", "ES256"],
-        "userinfo_endpoint": f"{settings.APP_HOST}/user/me.json",
+        "userinfo_endpoint": f"{settings.APP_HOST}/auth/openid/userinfo",
         "jwks_uri": f"{settings.APP_HOST}{reverse('openid_well_known_jwks')}",
         "registration_endpoint": f"{settings.APP_HOST}{reverse('join')}",
         "response_types_supported": ["code", "code id_token", "id_token", "token id_token"],
@@ -91,7 +91,7 @@ def openid_well_known_configuration(request):
         "id_token_encryption_alg_values_supported": ["RSA1_5", "A128KW"],
         "id_token_encryption_enc_values_supported": ["A128CBC-HS256", "A128GCM"],
         "request_object_signing_alg_values_supported": ["RS512", "RS256", "ES256"],
-        "claims_supported": ["sub", "iss", "auth_time", "acr", "name", "email"],
+        "claims_supported": ["sub", "iss", "auth_time", "acr", "name", "email", "roles", "moderation_status"],
         "claims_parameter_supported": True,
         "ui_locales_supported": ["en-US", "ru-RU"]
     }
@@ -108,4 +108,20 @@ def openid_well_known_jwks(request):
                 **openid_jwk.tokens
             },
         ]
+    }
+
+
+@api(require_auth=True)
+def openid_userinfo(request):
+    """
+    Standard OIDC UserInfo endpoint.
+    Returns flat claims including roles and moderation_status.
+    """
+    user = request.me
+    return {
+        "sub": user.slug,
+        "name": user.full_name,
+        "email": user.email,
+        "roles": user.roles or [],
+        "moderation_status": user.moderation_status,
     }

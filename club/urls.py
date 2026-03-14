@@ -9,7 +9,7 @@ from authn.views.auth import login, logout, join
 from authn.views.debug import debug_dev_login, debug_random_login, debug_login
 from authn.views.email import email_login, email_login_code
 from authn.views.openid import openid_authorize, openid_issue_token, openid_revoke_token, \
-    openid_well_known_configuration, openid_well_known_jwks
+    openid_well_known_configuration, openid_well_known_jwks, openid_userinfo
 from authn.views.patreon import patreon_sync, patreon_sync_callback
 from badges.views import create_badge_for_post, create_badge_for_comment
 from clickers.api import api_clicker
@@ -87,6 +87,7 @@ urlpatterns = [
     path("auth/openid/authorize", openid_authorize, name="openid_authorize"),
     path("auth/openid/token", openid_issue_token, name="openid_issue_token"),
     path("auth/openid/revoke", openid_revoke_token, name="openid_revoke_token"),
+    path("auth/openid/userinfo", openid_userinfo, name="openid_userinfo"),
 
     path("monies/", pay, name="pay"),
     path("monies/done/", done, name="done"),
